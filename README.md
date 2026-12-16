@@ -69,11 +69,25 @@ npm run seal -- dist --domain example.com --key signing.pem \
 
 For an update, first publish a list that contains both versions (`--also <old folder>`), wait until the extensions have picked it up (they check every 15 minutes), and only then deploy. `holder-public.pem` is the public RSA key of the service that is allowed to open packages.
 
+## A standard is on its way
+
+Ideally, nobody would need an extension for this. Mozilla, Cloudflare and others are working on a standard called **WAICT**, short for Web Application Integrity, Consistency and Transparency. A website publishes the fingerprints of its code in a public log, and the browser refuses code that isn't in there.
+
+| | Khetem | WAICT (draft) |
+| --- | --- | --- |
+| Who checks | an extension you install | the browser itself |
+| Where the fingerprints are | in a signed list | in a public log that anyone can inspect |
+| Same version for everyone | not checked | a goal of the draft |
+| Available | as an example for Chrome | [early prototype in Firefox Nightly](https://hacks.mozilla.org/2026/05/trustworthy-javascript-for-the-open-web/), has to be switched on |
+
+For Chrome, I found no entry in the [list of features](https://chromestatus.com/features) in December 2026. WAICT has limits too: malicious code that was logged still runs, but it [leaves a trace](https://blog.cloudflare.com/improving-the-trustworthiness-of-javascript-on-the-web/). The drafts are public: [integrity](https://github.com/waict-wg/waict-integrity-spec) and [transparency](https://github.com/waict-wg/waict-transparency-spec).
+
+**Khetem is a bridge until browsers can do this themselves.** The vault with its own passkey is a separate question that WAICT doesn't cover.
+
 ## Others who work on this
 
 - [WEBCAT](https://webcat.tech/) goes much further, with a public log of all versions. It supports Firefox and Tor Browser.
 - [Code Verify](https://github.com/facebookincubator/meta-code-verify) by Meta checks WhatsApp Web, among others.
-- [WAICT](https://hacks.mozilla.org/2026/05/trustworthy-javascript-for-the-open-web/) is a draft for browsers to do this themselves one day. Until then, an extension is a bridge.
 
 ## License
 

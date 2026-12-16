@@ -69,11 +69,25 @@ npm run seal -- dist --domain example.com --key signing.pem \
 
 Bei einem Update veröffentlichst du zuerst eine Liste, die beide Versionen enthält (`--also <alter Ordner>`), wartest, bis die Erweiterungen sie geholt haben (sie schauen alle 15 Minuten nach), und spielst erst dann die neue Version ein. `holder-public.pem` ist der öffentliche RSA-Schlüssel des Dienstes, der Pakete öffnen darf.
 
+## Ein Standard ist in Arbeit
+
+Am besten bräuchte dafür niemand eine Erweiterung. Mozilla, Cloudflare und andere arbeiten an einem Standard namens **WAICT**, kurz für Web Application Integrity, Consistency and Transparency. Eine Webseite veröffentlicht die Fingerabdrücke ihres Codes in einem öffentlichen Protokoll, und der Browser lehnt Code ab, der dort nicht steht.
+
+| | Khetem | WAICT (Entwurf) |
+| --- | --- | --- |
+| Wer prüft | eine Erweiterung, die du installierst | der Browser selbst |
+| Wo die Fingerabdrücke liegen | in einer signierten Liste | in einem öffentlichen Protokoll, das jeder einsehen kann |
+| Gleiche Version für alle | wird nicht geprüft | ein Ziel des Entwurfs |
+| Verfügbar | als Beispiel für Chrome | [früher Prototyp in Firefox Nightly](https://hacks.mozilla.org/2026/05/trustworthy-javascript-for-the-open-web/), muss man erst einschalten |
+
+Für Chrome habe ich im Dezember 2026 im [Verzeichnis der Funktionen](https://chromestatus.com/features) keinen Eintrag gefunden. Auch WAICT hat Grenzen: Bösartiger Code, der eingetragen wurde, läuft trotzdem, [hinterlässt aber eine Spur](https://blog.cloudflare.com/improving-the-trustworthiness-of-javascript-on-the-web/). Die Entwürfe sind öffentlich: [Integrität](https://github.com/waict-wg/waict-integrity-spec) und [Transparenz](https://github.com/waict-wg/waict-transparency-spec).
+
+**Khetem ist eine Brücke, bis Browser das selbst können.** Der Tresor mit eigenem Passkey ist eine andere Frage, die WAICT nicht abdeckt.
+
 ## Andere, die daran arbeiten
 
 - [WEBCAT](https://webcat.tech/) geht viel weiter, mit einem öffentlichen Protokoll aller Versionen. Es unterstützt Firefox und den Tor Browser.
 - [Code Verify](https://github.com/facebookincubator/meta-code-verify) von Meta prüft unter anderem WhatsApp Web.
-- [WAICT](https://hacks.mozilla.org/2026/05/trustworthy-javascript-for-the-open-web/) ist ein Entwurf, mit dem Browser das eines Tages selbst können sollen. Bis dahin ist eine Erweiterung die Brücke.
 
 ## Lizenz
 
