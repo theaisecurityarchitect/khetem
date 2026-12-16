@@ -1,0 +1,8 @@
+body { margin: 0; padding: 1.5rem; min-width: 320px; background: #0d1018; color: #ede5d1; font: 16px/1.5 system-ui, sans-serif }
+h1 { margin: 0 0 1rem; font-size: 1.6rem }
+label { display: block; margin: .6rem 0 }
+input { display: block; box-sizing: border-box; width: 100%; padding: .6rem; border: 1px solid #959aa9; background: #07080d; color: inherit; font: inherit }
+button { margin: .8rem .5rem 0 0; padding: .7rem 1rem; border: 0; background: #e2b04a; color: #07080d; font: inherit; font-weight: 600; cursor: pointer }
+.quiet { background: none; color: inherit; outline: 1px solid #959aa9 }
+.big { font-size: 1.5rem; color: #e2b04a }
+.good { color: #e2b04a } .bad { color: #d0694a }

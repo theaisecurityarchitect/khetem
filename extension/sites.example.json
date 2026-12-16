@@ -1,0 +1,7 @@
+{
+  "example.com": {
+    "origins": ["https://example.com"],
+    "list": "https://example.github.io/lists/example.com.json",
+    "key": "public Ed25519 key, 32 bytes in base64"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "Khetem (example)",
+  "version": "0.1.0",
+  "description": "Runs only the scripts of a web app that are on a signed list, and keeps a vault the web app can't open.",
+  "minimum_chrome_version": "137",
+  "permissions": ["alarms", "browsingData", "declarativeNetRequest", "storage"],
+  "host_permissions": ["http://localhost/*"],
+  "background": { "service_worker": "background.js", "type": "module" },
+  "action": { "default_popup": "status.html" },
+  "externally_connectable": { "matches": ["http://localhost/*"] },
+  "content_security_policy": { "extension_pages": "default-src 'self'; connect-src http://localhost:8081; object-src 'none'; frame-ancestors 'none'" }
+}

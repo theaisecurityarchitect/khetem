@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Khetem vault</title>
+<link rel="stylesheet" href="style.css">
+<h1>Vault</h1>
+<section id="setup" hidden>
+  <p>Create a vault with your hardware key. You need its PIN and touch it twice.</p>
+  <button id="create">Create vault</button>
+</section>
+<form id="add" hidden>
+  <p>Stored secrets: <span id="names">none</span></p>
+  <label>Web app <input id="domain" value="localhost" required></label>
+  <label>Name <input id="name" pattern="[a-z0-9\-]{1,40}" value="mail-token" required></label>
+  <label>Secret <input id="secret" type="password" maxlength="120" required autocomplete="off"></label>
+  <button>Lock it in</button>
+</form>
+<section id="request" hidden>
+  <p><b id="who"></b> asks for</p>
+  <p class="big" id="what"></p>
+  <p>for the job <b id="job"></b>. Only the key holder can open the package.</p>
+  <button id="approve">Approve with hardware key</button>
+  <button id="decline" class="quiet">Decline</button>
+</section>
+<p id="message" role="status"></p>
+<script type="module" src="vault.js"></script>
+</html>

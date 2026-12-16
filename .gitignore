@@ -1,0 +1,6 @@
+node_modules/
+.demo/
+.chrome/
+*.pem
+*.key
+extension/sites.json
